@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Checkout</title>
+</head>
+
+<body>
+
+    <h1>Checkout Page</h1>
+
+    <% cart.products.forEach(item => { %>
+
+        <div style="border:1px solid black; padding:10px; margin:10px;">
+
+            <h2><%= item.productId.name %></h2>
+
+            <p>Price: ₹<%= item.productId.price %></p>
+
+            <p>Quantity: <%= item.quantity %></p>
+
+        </div>
+
+    <% }) %>
+
+    <h2>Total Price: ₹<%= cart.totalPrice %></h2>
+
+   <form action="/create-order" method="POST">
+
+    <button type="submit">
+        Place Order
+    </button>
+
+</form>
+
+</body>
+
+</html>

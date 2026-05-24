@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Payment</title>
+</head>
+
+<body>
+
+    <h1>Complete Payment</h1>
+
+    <h2>Total Amount: ₹<%= order.totalPrice %></h2>
+
+    <button id="pay-btn">
+        Pay Now
+    </button>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+
+        const options = {
+
+            key: "<%= key %>",
+
+            amount: "<%= razorpayOrder.amount %>",
+
+            currency: "INR",
+
+            name: "CartIntegrationSystems",
+
+            description: "Order Payment",
+
+            order_id: "<%= razorpayOrder.id %>",
+
+            handler: async function (response) {
+
+                const result = await fetch("/verify-payment", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+    ...response,
+
+    orderId: "<%= order._id %>"
+
+})
+
+                });
+
+                const data = await result.json();
+
+                alert(data.message);
+
+                window.location.href = "/orders";
+
+            }
+
+        };
+
+        const razorpay = new Razorpay(options);
+
+      document.getElementById("pay-btn")
+    .onclick = async function () {
+
+        const result = await fetch(
+            "/verify-payment",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    orderId: "<%= order._id %>",
+
+                    razorpay_order_id: "fake_order",
+
+                    razorpay_payment_id: "fake_payment",
+
+                    razorpay_signature: "fake_signature"
+
+                })
+
+            }
+        );
+
+        const data = await result.json();
+
+        alert(data.message);
+
+        window.location.href = "/orders";
+
+    };
+
+    </script>
+
+</body>
+
+</html>

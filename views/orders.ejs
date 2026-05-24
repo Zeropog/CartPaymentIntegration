@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Orders</title>
+</head>
+
+<body>
+
+    <h1>Your Orders</h1>
+
+    <% orders.forEach(order => { %>
+
+        <div style="border:2px solid black; padding:10px; margin:10px;">
+
+            <h2>Total: ₹<%= order.totalPrice %></h2>
+
+            <h3>Status: <%= order.paymentStatus %></h3>
+            <form action="/payment/<%= order._id %>" method="POST">
+
+    <button type="submit">
+        Pay Now
+    </button>
+
+</form>
+
+            <% order.products.forEach(item => { %>
+
+                <div>
+
+                    <p><%= item.productId.name %></p>
+
+                    <p>Quantity: <%= item.quantity %></p>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% }) %>
+
+</body>
+
+</html>

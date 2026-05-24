@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cart</title>
+</head>
+
+<body>
+
+    <h1>Your Cart</h1>
+
+    <% if (!cart || cart.products.length === 0) { %>
+
+        <h2>Cart is Empty</h2>
+
+    <% } else { %>
+
+        <% cart.products.forEach(item => { %>
+
+            <div style="border:1px solid black; padding:10px; margin:10px;">
+
+                <h2><%= item.productId.name %></h2>
+
+                <p>Price: ₹<%= item.productId.price %></p>
+
+                <p>Quantity: <%= item.quantity %></p>
+
+            </div>
+
+        <% }) %>
+
+        <h2>Total Price: ₹<%= cart.totalPrice %></h2>
+        <a href="/checkout">
+    <button>Checkout</button>
+</a>
+
+    <% } %>
+
+</body>
+
+</html>
